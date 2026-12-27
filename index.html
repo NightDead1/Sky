@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b20"><title>آسمانِ تو، معصومه ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-label="آسمان پرستاره؛ ستاره‌ها را لمس کن"></canvas>
+<div class="nebula nebula-a"></div><div class="nebula nebula-b"></div>
+<main>
+<header>یک آسمان کوچک، فقط برای تو <span>✦</span></header>
+<section class="intro">
+<div class="moon">☾</div><p class="overline">برای یک آدمِ قشنگ</p>
+<h1>معصومه،<br><span>این آسمون مال توئه</span></h1>
+<p class="subtitle">هر ستاره، یک حرف کوچیک از دل من داره.<br>روی ستاره‌های درخشان بزن و پیام‌هاشون رو پیدا کن.</p>
+<button id="exploreBtn">رفتن به تماشای ستاره‌ها <span>↓</span></button>
+</section>
+<section class="hint"><div></div><p>چند ستاره رو لمس کن...</p><small><b id="found">۰</b> از ۶ پیام پیدا شده</small></section>
+<section class="ending">
+<div class="spark">✧</div><p>حتی بین این همه ستاره،</p>
+<h2>تو قشنگ‌ترین اتفاقِ آسمون منی.</h2><strong>♡</strong>
+<button id="surpriseBtn">یک حرف دیگه مونده...</button>
+<p id="surpriseText" hidden>بعضی آدم‌ها شبیه ستاره‌اند؛ حتی وقتی دورند، بودنشان دنیا را روشن‌تر می‌کند. ✨</p>
+</section>
+<footer>با مهر ساخته شده، مخصوص معصومه <span>♥</span></footer>
+</main>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true">
+<div class="card"><button class="close" id="close">×</button><div class="modal-star">✦</div>
+<small>یک پیام از میان ستاره‌ها</small><h2>برای معصومه</h2><p id="message"></p><button id="ok">چه قشنگ ✨</button></div>
+</div>
+<script src="script.js"></script>
+</body></html>
