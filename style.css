@@ -1,30 +1,333 @@
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;min-height:100vh;overflow-x:hidden;color:#f7f1ff;background:radial-gradient(ellipse at 50% 35%,#20234c,#11142f 48%,#080a1b);font-family:'Vazirmatn',sans-serif}
-#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;touch-action:pan-y}
-.nebula{position:fixed;width:42vw;height:42vw;min-width:230px;min-height:230px;border-radius:50%;filter:blur(85px);opacity:.14;pointer-events:none;z-index:0}
-.nebula-a{background:#9867ff;top:10%;right:-15%}.nebula-b{background:#e66fae;bottom:8%;left:-18%}
-main{position:relative;z-index:1;pointer-events:none}button{pointer-events:auto;font:inherit;cursor:pointer}
-header{text-align:center;padding:24px 12px 0;color:#b9b1d8;font-size:.85rem}header span,footer span{color:#ffacd1;padding-right:6px}
-.intro{min-height:82svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:45px 20px 20px}
-.moon{font-size:4.5rem;color:#f2e7ff;text-shadow:0 0 18px #e6d5ff,0 0 55px #a98dff;margin-bottom:20px;animation:glow 4s infinite}
-.overline{color:#d6b8ee;font-size:.9rem;margin:0 0 8px}
-h1{font-size:clamp(2.35rem,8vw,4.6rem);line-height:1.45;margin:0;font-weight:800}
-h1 span{color:#ffc0dc}.subtitle{color:#c3c0dc;line-height:2.1;font-size:clamp(.95rem,3.2vw,1.1rem);margin:16px 0 25px}
-button{border:1px solid #d6baff70;color:white;background:linear-gradient(110deg,#745bb1c9,#b45d91c9);border-radius:999px;padding:12px 22px;box-shadow:0 8px 30px #9d6bce25;transition:.2s}
-button:hover{transform:translateY(-2px);box-shadow:0 10px 35px #bd81e755}
-button span{padding-right:8px;color:#ffd1e5}
-.hint{text-align:center;padding:0 20px;color:#d1c5e8;font-size:.9rem}
-.hint div{width:1px;height:50px;background:linear-gradient(transparent,#d5b9ff);margin:0 auto 12px}
-.hint p{margin:0 0 6px}.hint small{color:#968caf}.hint b{color:#ffc1df}
-.ending{min-height:75svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:80px 20px 35px}
-.spark{color:#ffd3e7;font-size:2.4rem;text-shadow:0 0 20px #ffc3e6}.ending>p:first-of-type{color:#c8b7df;margin:10px 0 4px}
-.ending h2{color:#ffd0e5;font-size:clamp(1.35rem,5vw,2.2rem);margin:5px 0 8px}.ending strong{font-size:2.4rem;color:#ff9fc9;text-shadow:0 0 25px #ff82b8;animation:beat 1.7s infinite}
-#surpriseBtn{margin-top:20px;font-size:.9rem}#surpriseText{max-width:470px;color:#d4c8e7;line-height:2;padding:0 15px}
-footer{text-align:center;color:#8e87a9;padding:25px 15px 35px;font-size:.78rem}
-.modal{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:#050615bf;backdrop-filter:blur(9px);pointer-events:auto}
-.modal[hidden]{display:none}.card{position:relative;width:min(420px,100%);text-align:center;padding:35px 25px 27px;border:1px solid #d5baff55;border-radius:25px;background:linear-gradient(145deg,#282044,#17162f);box-shadow:0 20px 80px #0008;animation:pop .3s ease-out}
-.close{position:absolute;top:8px;left:13px;border:0;background:transparent;box-shadow:none;font-size:1.8rem;padding:0 8px}
-.modal-star{color:#ffd4e9;font-size:2.2rem;text-shadow:0 0 18px #ff9acb}.card small{color:#bba8d5}.card h2{color:#ffc4df;font-size:1.4rem;margin:8px 0}.card p{color:#eee5fa;line-height:2.1;margin:0 0 20px}
-@keyframes glow{50%{transform:translateY(-5px);text-shadow:0 0 28px #e6d5ff,0 0 75px #a98dff}}@keyframes beat{50%{transform:scale(1.15)}}@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
-@media(max-width:480px){.intro{min-height:78svh;padding-top:35px}.moon{font-size:3.8rem}.ending{min-height:70svh}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+* {
+  box-sizing: border-box;
+  }
+
+body {
+margin: 0;
+min-height: 100vh;
+overflow-x: hidden;
+background: radial-gradient(ellipse at 50% 20%, #20204c, #10102c 42%, #080817);
+color: white;
+font-family: "Vazirmatn", sans-serif;
+}
+
+#sky {
+position: fixed;
+inset: 0;
+width: 100%;
+height: 100%;
+z-index: 0;
+pointer-events: none;
+}
+
+.nebula {
+position: fixed;
+width: 65vw;
+height: 65vw;
+max-width: 650px;
+max-height: 650px;
+border-radius: 50%;
+filter: blur(75px);
+opacity: .17;
+pointer-events: none;
+}
+
+.nebula-one {
+background: #a34bce;
+top: -25%;
+right: -20%;
+}
+
+.nebula-two {
+background: #416bd9;
+bottom: -35%;
+left: -20%;
+}
+
+.content {
+position: relative;
+z-index: 1;
+width: min(92%, 700px);
+margin: auto;
+padding: 35px 0;
+text-align: center;
+}
+
+.moon {
+font-size: 58px;
+color: #ffe9b0;
+text-shadow: 0 0 28px #ffe9b0;
+}
+
+.eyebrow {
+font-size: 13px;
+color: #c5b9ef;
+}
+
+h1 {
+font-size: clamp(25px, 6vw, 39px);
+margin: 10px 0;
+}
+
+.intro {
+color: #d5d0ed;
+font-size: 15px;
+}
+
+.progress {
+display: inline-block;
+padding: 9px 20px;
+border: 1px solid #ffffff25;
+border-radius: 30px;
+background: #ffffff0b;
+margin-top: 12px;
+}
+
+#counter {
+color: #ffda8b;
+font-weight: bold;
+font-size: 18px;
+}
+
+.star-map {
+position: relative;
+width: min(100%, 520px);
+height: 330px;
+margin: 20px auto;
+border: 1px solid #ffffff20;
+border-radius: 26px;
+background: #ffffff08;
+box-shadow: inset 0 0 50px #8e6cff0b;
+}
+
+.star-point {
+position: absolute;
+z-index: 2;
+
+width: 65px;
+height: 65px;
+
+border: none;
+border-radius: 50%;
+
+background: #ffffff12;
+color: #ffe8a6;
+
+cursor: pointer;
+touch-action: manipulation;
+
+display: grid;
+place-items: center;
+
+box-shadow: 0 0 0 9px #ffffff08;
+
+transition: .2s;
+
+-webkit-tap-highlight-color: transparent;
+
+}
+
+.star-point span {
+font-size: 36px;
+text-shadow:
+0 0 13px #ffe8a6,
+0 0 27px #f3b9ff;
+}
+
+.star-point small {
+position: absolute;
+right: -3px;
+bottom: -3px;
+
+width: 23px;
+height: 23px;
+
+border-radius: 50%;
+background: #8c70ce;
+
+color: white;
+font-size: 12px;
+
+display: grid;
+place-items: center;
+
+}
+
+.star-point:active {
+transform: scale(1.15);
+}
+
+.star-point.found {
+background: #ffe5a52b;
+box-shadow: 0 0 30px #ffe5a555;
+}
+
+.star-point.found small {
+background: #4b9b81;
+}
+
+.p1 {
+top: 12%;
+left: 13%;
+}
+
+.p2 {
+top: 20%;
+right: 15%;
+}
+
+.p3 {
+top: 43%;
+left: 43%;
+}
+
+.p4 {
+bottom: 12%;
+left: 16%;
+}
+
+.p5 {
+bottom: 17%;
+right: 13%;
+}
+
+.p6 {
+top: 8%;
+left: 68%;
+}
+
+.hint {
+font-size: 13px;
+color: #b9b1d8;
+margin: 15px 0;
+}
+
+.surprise,
+.ok {
+border: none;
+border-radius: 30px;
+padding: 13px 24px;
+
+font-family: "Vazirmatn", sans-serif;
+font-size: 14px;
+font-weight: 600;
+
+color: #211738;
+
+background: linear-gradient(100deg, #ffe6a5, #e8b9ff);
+cursor: pointer;
+
+}
+
+.ending {
+color: #ffe3a7;
+margin-top: 25px;
+font-weight: bold;
+}
+
+.modal {
+position: fixed;
+inset: 0;
+z-index: 5;
+
+display: none;
+place-items: center;
+
+padding: 20px;
+
+background: #050511d9;
+backdrop-filter: blur(8px);
+
+}
+
+.modal.show {
+display: grid;
+}
+
+.modal-card {
+position: relative;
+
+width: min(100%, 390px);
+
+padding: 30px 24px;
+border: 1px solid #ffffff25;
+border-radius: 25px;
+
+background: linear-gradient(145deg, #27234e, #15152f);
+
+text-align: center;
+
+animation: pop .25s ease-out;
+
+}
+
+@keyframes pop {
+from {
+opacity: 0;
+transform: translateY(12px) scale(.96);
+}
+
+to {
+    opacity: 1;
+    transform: none;
+}
+
+}
+
+.close {
+position: absolute;
+left: 15px;
+top: 10px;
+
+border: none;
+background: none;
+
+color: white;
+font-size: 28px;
+cursor: pointer;
+
+}
+
+.modal-star {
+font-size: 45px;
+color: #ffe6a5;
+}
+
+.modal-card h2 {
+font-size: 21px;
+}
+
+.modal-card p {
+color: #e0d9f4;
+line-height: 2;
+font-size: 15px;
+}
+
+.ok {
+margin-top: 10px;
+}
+
+@media(max-width: 480px) {
+
+.content {
+    padding-top: 25px;
+}
+
+.star-map {
+    height: 300px;
+}
+
+.star-point {
+    width: 68px;
+    height: 68px;
+}
+
+.star-point span {
+    font-size: 37px;
+}
+
+.intro {
+    font-size: 14px;
+}
+
+}
